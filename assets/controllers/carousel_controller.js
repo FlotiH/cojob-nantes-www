@@ -4,7 +4,7 @@ import Autoplay from 'embla-carousel-autoplay';
 import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 
 const BREAKPOINTS = [
-    { query: '(min-width: 1024px)', slidesToScroll: 3 },
+    { query: '(min-width: 1050px)', slidesToScroll: 3 },
     { query: '(min-width: 640px)', slidesToScroll: 2 },
     { query: '(min-width: 0px)', slidesToScroll: 1 },
 ];
