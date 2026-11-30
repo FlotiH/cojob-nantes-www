@@ -20,7 +20,7 @@ export default class extends Controller {
 
         this.embla = EmblaCarousel(
             this.viewportTarget,
-            { loop: false, align: 'start', containScroll: 'trimSnaps', slidesToScroll: this.currentSlidesToScroll() },
+            { loop: true, align: 'start', containScroll: 'trimSnaps', slidesToScroll: this.currentSlidesToScroll() },
             [this.autoplay, WheelGesturesPlugin()]
         );
 

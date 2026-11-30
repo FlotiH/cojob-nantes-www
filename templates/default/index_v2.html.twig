@@ -36,7 +36,11 @@
           <twig:Carousel:HeaderSlide loop="1" imgName="header-cosearching" imgAlt="Le cosearching à Cojob Nantes">
             <twig:Tag class="mb-2 sm:mb-4">
               {% if nextPromos[0] is defined %}
-                {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(nextPromos[1].start|date_modify('-2 days'), false) }}
+                {% if nextPromos[1] is defined %}
+                  {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(nextPromos[1].start|date_modify('-2 days'), false) }}
+                {% else %}
+                  {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(date('+2 weeks'), false) }}
+                {% endif %}
               {% else %}
                 {{ 'v2.home.next_cosearching_from'|trans }} {{ date('now')|dateIntervalv2(date('+2 weeks'), false) }}
               {% endif %}
@@ -257,7 +261,7 @@
 
 <!-- ============ ACTUALITÉS ============ -->
 <section id="actualites" class="py-8 sm:py-16">
-  <div class="mx-auto max-w-[1048px] px-4 lg:pr-0 xl:px-0">
+  <div class="mx-auto max-w-[1048px] px-4 xl:px-0">
     <div class="mb-6 flex items-center justify-between">
       <twig:H2>{{ ('v2.home.articles'|trans)|raw }}</twig:H2>
       <twig:Button color="secondary" href="{{ path('calendar') }}" class="inline-flex">
@@ -267,9 +271,9 @@
 
     <div {{ stimulus_controller('carousel') }} data-carousel-slides-to-scroll-value="3" class="relative -mr-4 xl:mr-0">
       <div {{ stimulus_target('carousel', 'viewport') }} class="overscroll-x-contain overflow-hidden">
-        <div class="-ml-4 flex">
+        <div class="flex">
           {% for article in articles %}
-            <div class="flex-[0_0_338px] min-w-0 pl-4">
+            <div class="mr-4 flex-[0_0_338px] min-w-0">
               <article class="flex h-full flex-col rounded-[4px] border border-brand-whitedark bg-blue-100 p-4">
                 <div class="bg-(image:--bg) h-[180px] shrink-0 rounded-[4px] bg-center bg-cover bg-no-repeat" style="--bg: url('{{ article.imageLink }}')"></div>
                 <div class="flex flex-1 flex-col pt-4 text-[13px]">
@@ -321,7 +325,7 @@
 
 <!-- ============ TÉMOIGNAGES / CHIFFRES ============ -->
 <section class="bg-yellow-100 py-8 sm:py-20">
-  <div class="mx-auto max-w-[1048px] px-4 lg:pr-0 xl:px-0">
+  <div class="mx-auto max-w-[1048px] px-4 xl:px-0">
     <twig:H2>{{ ('v2.home.testimonies'|trans)|raw }}</twig:H2>
     <p class="mb-6 text-[13px] text-blue-700 italic">{{ 'v2.home.stats.subtitle'|trans }}</p>
 
@@ -340,8 +344,8 @@
       </svg>
     </div>
 
-    <div {{ stimulus_controller('carousel') }} data-carousel-slides-to-scroll-value="3" class="relative -mr-4 xl:mr-0">
-      <div {{ stimulus_target('carousel', 'viewport') }} class="overscroll-x-contain overflow-hidden">
+    <div {{ stimulus_controller('carousel') }} data-carousel-slides-to-scroll-value="3" class="relative">
+      <div {{ stimulus_target('carousel', 'viewport') }} class="overscroll-x-contain -mr-4 overflow-hidden xl:mr-0">
         <div class="flex">
           {% for testimony in testimonies %}
             <div class="mr-4 flex-[0_0_338px] min-w-0">
