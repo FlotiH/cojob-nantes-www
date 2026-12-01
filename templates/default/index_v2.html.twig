@@ -39,7 +39,7 @@
                 {% if nextPromos[1] is defined %}
                   {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(nextPromos[1].start|date_modify('-2 days'), false) }}
                 {% else %}
-                  {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(date('+2 weeks'), false) }}
+                  {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(nextPromos[0].start|date_modify('+4 weeks'), false) }}
                 {% endif %}
               {% else %}
                 {{ 'v2.home.next_cosearching_from'|trans }} {{ date('now')|dateIntervalv2(date('+2 weeks'), false) }}
