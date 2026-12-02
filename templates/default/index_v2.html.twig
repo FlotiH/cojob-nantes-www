@@ -409,7 +409,7 @@
 
     <div class="grid gap-2 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-4 lg:grid-cols-3">
 
-      <input type="checkbox" id="toggle-talks" class="peer sr-only sm:hidden" />
+      <input type="checkbox" id="toggle-talks" class="peer sr-only sm:hidden">
 
       {% for talk in talks %}
         <twig:Talk talk="{{ talk }}" visible="{{ loop.index0 < 3 }}" />
