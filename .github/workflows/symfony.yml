@@ -98,7 +98,6 @@ jobs:
         run: symfony lsp:check --format=github
           
       # —— Tests  ———————————————————————————————————————————————————————————
-
       - name: Prepare the database
         run: sudo systemctl start mysql
       
@@ -113,3 +112,23 @@ jobs:
         env:
           APP_ENV: test
           DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.database.ports['3306'] }}/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
+
+      # —— Validation W3C ————————————————————————————————————————————————————
+      - name: Start PHP server
+        run: php -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
+        env:
+          APP_ENV: test
+          DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.database.ports['3306'] }}/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
+
+      - name: Download pages to validate
+        run: |
+          mkdir -p html
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:8000/ -o html/home.html
+    # TODO FHA : add other pages      curl --fail --silent --show-error \
+    #        http://127.0.0.1:8000/contact -o html/contact.html
+
+      - name: W3C HTML validation (Nu Html Checker)
+        run: |
+          npm install --no-save vnu-jar
+          java -jar node_modules/vnu-jar/build/dist/vnu.jar --also-check-css html/
