@@ -26,7 +26,7 @@
 
             <div class="mt-8 flex flex-start flex-col gap-4 sm:mt-12 sm:flex-row">
               {% if nextPromos[0] is defined and nextPromos[0].isRegisteringOpen %}
-                <twig:Button class="w-fit" href="{{ path('promos') }}#promoAnchor" onclick="gtag('event', 'Home Register promo hero', {'event_category': 'Button Click'});">{{ 'v2.home.next_promo_registration'|trans }}</twig:Button>
+                <twig:Button class="w-fit" href="{{ path('promos') }}#promoAnchor" onclick="_paq.push(['trackEvent', 'Button Click', 'Home Register promo hero']);">{{ 'v2.home.next_promo_registration'|trans }}</twig:Button>
               {% endif %}
               <twig:Button class="w-fit" color="secondary" href="{{ path('promos') }}">{{ 'v2.home.more'|trans }}</twig:Button>
             </div>
@@ -53,7 +53,7 @@
             </div>
 
             <div class="mt-8 flex flex-start flex-col gap-4 sm:mt-12 sm:flex-row">
-              {# <twig:Button class="w-fit" href="{{ path('promos') }}#promoAnchor" onclick="gtag('event', 'Home Register promo hero', {'event_category': 'Button Click'});">
+              {# <twig:Button class="w-fit" href="{{ path('promos') }}#promoAnchor" onclick="_paq.push(['trackEvent', 'Button Click', 'Home Register promo hero']);">
                 {{ 'v2.home.next_promo_registration'|trans }}
               </twig:Button>
               <twig:Button class="w-fit" color="secondary" href="{{ path('homepage_v2') }}">{{ 'v2.home.more'|trans }}</twig:Button> TODO FHA : to uncomment when cosearching page will be ready #}
@@ -142,7 +142,7 @@
     </div>
 
     <div class="mx-auto mt-6 grid w-fit justify-center gap-4 text-center sm:flex sm:w-auto sm:flex-wrap">
-      <twig:Button href="{{ path('promos') }}#promoAnchor" onclick="gtag('event', 'Home Register promo bloc promo', {'event_category': 'Button Click'});">
+      <twig:Button href="{{ path('promos') }}#promoAnchor" onclick="_paq.push(['trackEvent', 'Button Click', 'Home Register promo bloc promo']);">
         {{ 'v2.home.next_promo_registration'|trans }}
       </twig:Button>
       <twig:Button color="secondary" href="{{ path('promos') }}">
@@ -474,7 +474,7 @@
         <twig:H2 color="secondary" class="mb-1 sm:mb-3">{{ 'v2.home.next_promo_ready'|trans }}</twig:H2>
         <p class="mb-6 text-[15px] sm:mb-8">{{ 'v2.home.next_promo_start_soon'|trans }}</p>
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <twig:Button href="{{ path('promos') }}#promoAnchor" onclick="gtag('event', 'Home Register promo', {'event_category': 'Button Click'});">
+          <twig:Button href="{{ path('promos') }}#promoAnchor" onclick="_paq.push(['trackEvent', 'Button Click', 'Home Register promo']);">
             {{ 'v2.home.next_promo_registration'|trans }}
           </twig:Button>
           <twig:Button color="secondary"  href="{{ path('promos') }}">

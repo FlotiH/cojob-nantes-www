@@ -1,6 +1,6 @@
 {% props href, gTagEventName %}
 
 <a href="{{ href }}" class="block py-2 text-sm hover:underline"
-    onclick="gtag('event', '{{ gTagEventName }}', {'event_category': 'Button Click'});">
+    onclick="_paq.push(['trackEvent', 'Button Click', '{{ gTagEventName }}']);">
     {% block content '' %}
 </a>

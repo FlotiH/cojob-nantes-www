@@ -164,13 +164,13 @@
             <div class="mt-4 sm:mt-0">
                 <p class="mb-4 text-xs font-semibold">{{ 'nav.support_us'|trans }}</p>
                 <ul class="space-y-4 text-xs">
-                    <li><twig:Menu:Item href="{{ path('support') }}#join-form" onclick="gtag('event', 'Join Link Footer', {'event_category': 'Button Click'});">
+                    <li><twig:Menu:Item href="{{ path('support') }}#join-form" onclick="_paq.push(['trackEvent', 'Button Click', 'Join Link Footer']);">
                         {{ 'v2.nav.join'|trans }}
                     </twig:Menu:Item></li>
-                    <li><twig:Menu:Item href="{{ path('support') }}#donate-form" onclick="gtag('event', 'Donate Link Footer', {'event_category': 'Button Click'});">
+                    <li><twig:Menu:Item href="{{ path('support') }}#donate-form" onclick="_paq.push(['trackEvent', 'Button Click', 'Donate Link Footer']);">
                         {{ 'v2.nav.donate'|trans }}
                     </twig:Menu:Item></li>
-                    <li><twig:Menu:Item href="{{ path('contact') }}" onclick="gtag('event', 'Become volunteer Link Footer', {'event_category': 'Button Click'});">
+                    <li><twig:Menu:Item href="{{ path('contact') }}" onclick="_paq.push(['trackEvent', 'Button Click', 'Become volunteer Link Footer']);">
                         {{ 'v2.nav.become_volunteer'|trans }}
                     </twig:Menu:Item></li>
                 </ul>

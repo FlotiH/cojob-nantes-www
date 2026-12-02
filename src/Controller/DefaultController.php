@@ -31,7 +31,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DefaultController extends AbstractController
 {
-    #[Route('/', name: 'homepage')]
+    /*#[Route('/', name: 'homepage')]
     public function index(ArticleRepository $articleRepo, PromoRepository $promoRepo, TestimonyRepository $testimonyRepo): RedirectResponse|Response
     {
         $requiredPromoTestimonies = $testimonyRepo->findRequiredPromoTestimonies();
@@ -50,9 +50,9 @@ class DefaultController extends AbstractController
             'promoTestimonies' => $promoTestimonies,
             'promoOpen' => $promoRepo->findOpenPromos(),
         ]);
-    }
+    }*/
 
-    #[Route('/v2', name: 'homepage_v2')]
+    #[Route('/', name: 'homepage')]
     public function indexV2(ArticleRepository $articleRepo, PromoRepository $promoRepo, TestimonyRepository $testimonyRepo, TalkRepository $talkRepo, PartnerRepository $partnerRepo): RedirectResponse|Response
     {
         $nextPromos = $promoRepo->findNextPromos();
@@ -189,7 +189,7 @@ class DefaultController extends AbstractController
 
                 $this->addFlash(
                     'contact.success',
-                    'gtag(\'event\', \'contact-form-homepage\');'
+                    'paq.push([\'trackEvent\', \'Form submit\', \'contact-form-homepage\']);'
                 );
             }
 

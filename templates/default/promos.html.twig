@@ -109,7 +109,7 @@
                             <li>
                                 {{ promo.name }} - {{ promo.start|dateInterval(promo.end) }}
                                 <a href="#promoAnchor" class="add-to-calendar-btn btn btn-primary btn-sm"
-                                    onclick="gtag('event', 'Promo Register promo', {'event_category': 'Button Click'});">
+                                    onclick="_paq.push(['trackEvent', 'Button Click', 'Promo Register promo']);">
                                         S'inscrire
                                 </a>
                             </li>
@@ -125,22 +125,22 @@
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
                                            href="https://www.google.com/calendar/event?action=TEMPLATE&dates={{ promo.start|date('Ymd') }}T093000%2F{{ promo.end|date('Ymd') }}T173000&text=Cojob%20Nantes%20{{ promo.name|url_encode }}"
-                                           onclick="gtag('event', 'Calendar add Google Promo', {'event_category': 'Button Click'});">
+                                           onclick="_paq.push(['trackEvent', 'Button Click', 'Calendar add Google Promo']);">
                                             La promo sur un calendrier Google
                                         </a>
                                         <a class="dropdown-item" href="{{ path('promo_get_ical', {id: promo.id}) }}"
-                                           onclick="gtag('event', 'Calendar add other Promo', {'event_category': 'Button Click'});">
+                                            onclick="_paq.push(['trackEvent', 'Button Click', 'Calendar add other Promo']);">
                                             La promo sur un autre calendrier
                                         </a>
                                         <div class="dropdown-divider"></div>
                                         <a class="dropdown-item" target="_blank" rel="noopener noreferrer"
                                            href="https://www.google.com/calendar/event?action=TEMPLATE&dates={{ promo.registeringStart|date('Ymd') }}%2F{{ promo.registeringStart|date('Ymd') }}&text=Ouverture%20inscriptions%20Cojob%20Nantes%20{{ promo.name|url_encode }}"
-                                           onclick="gtag('event', 'Calendar add Google Inscriptions', {'event_category': 'Button Click'});">
+                                           onclick="_paq.push(['trackEvent', 'Button Click', 'Calendar add Google Inscriptions']);">
                                             L'ouverture des inscriptions sur un calendrier Google
                                         </a>
                                         <a class="dropdown-item"
                                            href="{{ path('promo_registration_get_ical', {id: promo.id}) }}"
-                                           onclick="gtag('event', 'Calendar add other Inscriptions', {'event_category': 'Button Click'});">
+                                           onclick="_paq.push(['trackEvent', 'Button Click', 'Calendar add other Inscriptions']);">
                                             L'ouverture des inscriptions sur un autre calendrier
                                         </a>
                                     </div>

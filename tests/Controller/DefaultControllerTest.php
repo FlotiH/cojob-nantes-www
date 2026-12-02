@@ -39,7 +39,7 @@ class DefaultControllerTest extends WebTestCase
         $crawler = $this->client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Cojob Nantes : la recherche d\'emploi collective');
+        self::assertSelectorTextContains('h1', 'Donne un nouvel élanà ta recherche d\'emploi');
     }
 
     public function testPromo(): void
