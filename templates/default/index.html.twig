@@ -20,7 +20,7 @@
 
                     <div class="col-md-6 {% if promoOpen|length == 0 %} offset-md-3 col-xl-4 offset-xl-4 {% else %} offset-lg-1 offset-xl-2 col-xl-4 col-lg-5 {% endif %} d-grid">
                         <a href="{{ path('promos') }}" class="btn btn-lg btn-primary"
-                           onclick="gtag('event', 'Home What is promo', {'event_category': 'Button Click'});">
+                           onclick="_paq.push(['trackEvent', 'Button Click', 'Home What is promo']);">
                             <i class="fa-circle-info fa-solid icon" aria-hidden="true"></i>
                             {{ 'home.promo'|trans }}
                         </a>
@@ -28,7 +28,7 @@
                     {% if promoOpen|length > 0 %}
                         <div class="col-xl-4 col-lg-5 col-md-6 d-grid">
                             <a href="{{ path('promos') }}#promoAnchor" class="btn btn-lg btn-primary"
-                               onclick="gtag('event', 'Home Register promo', {'event_category': 'Button Click'});">
+                                onclick="_paq.push(['trackEvent', 'Button Click', 'Home Register promo']);">
                                 <i class="fa-address-card fa-regular icon" aria-hidden="true"></i>
                                 <div>
                                     {{ 'home.promo_registration'|trans }}
@@ -102,7 +102,7 @@
                     Pour plus d’infos sur la communauté de COJOB Nantes, inscrivez-vous sur le groupe Facebook
                     <a target="_blank" rel="noopener noreferrer"
                        href="https://www.facebook.com/groups/959457907476976/"
-                       onclick="gtag('event', 'Facebook group Link home', {'event_category': 'Button Click'});">Communauté COJOB Nantes</a>. Si
+                       onclick="_paq.push(['trackEvent', 'Button Click', 'Facebook group Link home']);">Communauté COJOB Nantes</a>. Si
                     vous voulez <a href="{{ path('support') }}#join-form">adhérer</a> ou faire un don, <a target="_blank" rel="noopener noreferrer"
                                                             href="https://www.helloasso.com/associations/cojob-nantes/formulaires/4">c’est
                         par ici</a>.

@@ -18,6 +18,31 @@
 {% endblock %}
 
 {% block header %}
+    <div id="info-banner"
+                data-key="banner-refonte-2026"
+                role="region"
+                aria-label="Information"
+                style="display:none; background:#e6fbf2; border-bottom:1px solid rgba(0,0,0,.05); color:#0b2a4a; font-size:14px; line-height:1.5; overflow:hidden;">
+            <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; max-width:1440px; margin:0 auto; box-sizing:border-box;">
+
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+                <path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path>
+                </svg>
+
+                <p style="flex:1; margin:0;">
+                <strong style="font-weight:600;">Vous êtes bien chez Cojob Nantes !</strong>
+                Notre site est en cours de refonte : la page d’accueil change, les autres pages seront mises à jour progressivement.
+                </p>
+
+                <button type="button" id="info-banner-close" aria-label="Fermer le bandeau"
+                        style="flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:4px; border:0; border-radius:4px; background:transparent; color:inherit; cursor:pointer;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+                </button>
+            </div>
+        </div>
     <header>
         <nav class="navbar navbar-expand-md fixed-top">
             <div class="container-fluid">
@@ -47,7 +72,7 @@
                             <ul class="social-links list-inline">
                                 <li class="list-inline-item">
                                     <a href="{{ path('contact') }}" title="{{ 'nav.contact'|trans }}"
-                                       onclick="gtag('event', 'Head Email', {'event_category': 'Button Click'});">
+                                       onclick="_paq.push(['trackEvent', 'Button Click', 'Head Email']);">
                                         <i class="fa-solid fa-square-envelope"></i>
                                         <span class="visually-hidden">Contact</span>
                                     </a>
@@ -55,7 +80,7 @@
                                 <li class="list-inline-item">
                                     <a href="https://www.facebook.com/cojobnantes/" itemprop="sameAs" target="_blank"
                                        rel="noopener noreferrer"
-                                       onclick="gtag('event', 'Head Socials Facebook', {'event_category': 'Button Click'});">
+                                       onclick="_paq.push(['trackEvent', 'Button Click', 'Head Socials Facebook']);">
                                         <i class="fa-brands fa-square-facebook"></i>
                                         <span class="visually-hidden">Facebook</span>
                                     </a>
@@ -63,7 +88,7 @@
                                 <li class="list-inline-item">
                                     <a href="https://fr.linkedin.com/company/cojob-nantes" itemprop="sameAs" target="_blank"
                                        rel="noopener noreferrer"
-                                       onclick="gtag('event', 'Head Socials LinkedIn', {'event_category': 'Button Click'});">
+                                       onclick="_paq.push(['trackEvent', 'Button Click', 'Head Socials LinkedIn']);">
                                         <i class="fa-brands fa-linkedin"></i>
                                         <span class="visually-hidden">LinkedIn</span>
                                     </a>
@@ -71,7 +96,7 @@
                             </ul>
                             <a class="btn btn-donation btn-primary" role="button" target="_blank" rel="noopener noreferrer"
                                href="https://www.helloasso.com/associations/cojob-nantes/formulaires/4"
-                               onclick="gtag('event', 'All pages Donate', {'event_category': 'Button Click'});">
+                               onclick="_paq.push(['trackEvent', 'Button Click', 'All pages Donate']);">
                                 {{ 'home.donation'|trans }}
                             </a>
                         </li>

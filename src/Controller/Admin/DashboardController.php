@@ -16,15 +16,10 @@ class DashboardController extends AbstractDashboardController
 {
     public function index(): Response
     {
-        // TODO FHA : to remove when v2 will be online
-        if ($this->isGranted('ROLE_WEBMASTER')) {
-            /** @var AdminUrlGenerator $adminUrlGenerator */
-            $adminUrlGenerator = $this->container->get(AdminUrlGenerator::class);
+        /** @var AdminUrlGenerator $adminUrlGenerator */
+        $adminUrlGenerator = $this->container->get(AdminUrlGenerator::class);
 
-            return $this->redirect($adminUrlGenerator->setController(ContactCrudController::class)->generateUrl());
-        }
-
-        return $this->redirect('homepage_v2');
+        return $this->redirect($adminUrlGenerator->setController(ContactCrudController::class)->generateUrl());
     }
 
     public function configureDashboard(): Dashboard
