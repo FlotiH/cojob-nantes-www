@@ -15,6 +15,9 @@ jobs:
   symfony:
     name: Symfony 8.1 (PHP ${{ matrix.php-versions }})
     runs-on: ubuntu-latest
+    env:
+      APP_ENV: test
+      DATABASE_URL: mysql://root:root@127.0.0.1:3306/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
     services:
       database:
         image: mariadb:10.7.3
@@ -24,7 +27,7 @@ jobs:
           MARIADB_DATABASE: app_test
           MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'no'
         ports:
-          - 3306/tcp
+          - 3306:3306
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
         
     strategy:
@@ -98,10 +101,6 @@ jobs:
         run: symfony lsp:check --format=github
           
       # —— Tests  ———————————————————————————————————————————————————————————
-
-      - name: Prepare the database
-        run: sudo systemctl start mysql
-      
       - name: AssetMapper
         run: |
           bin/console tailwind:build --minify
@@ -110,6 +109,33 @@ jobs:
 
       - name: Run functionnal and unit tests
         run: composer app:tests
+
+      # —— Validation W3C ————————————————————————————————————————————————————
+      - name: Start PHP server
+        run: |
+          php -d variables_order=EGPCS -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
+          sleep 2
         env:
           APP_ENV: test
-          DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.database.ports['3306'] }}/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
+          DATABASE_URL: mysql://root:root@127.0.0.1:3306/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
+
+      - name: Download pages to validate
+        run: |
+          mkdir -p html
+          curl --fail-with-body --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:8000/ -o html/home.html
+
+      - name: Debug on failure
+        if: failure()
+        run: |
+          echo "=== Corps de la réponse ==="
+          cat html/home.html || true
+          echo "=== Log du serveur PHP ==="
+          cat /tmp/server.log || true
+          echo "=== Log Symfony ==="
+          tail -n 100 var/log/test.log || true
+
+      - name: W3C HTML validation (Nu Html Checker)
+        run: |
+          npm install --no-save vnu-jar
+          java -jar node_modules/vnu-jar/build/dist/vnu.jar --also-check-css html/

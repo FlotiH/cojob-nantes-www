@@ -27,6 +27,13 @@
     url('../static/fonts/berlin-sans-fb/berlin-sans-fb-demi-bold.svg#BerlinSansFb') format('svg');
 }
 
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 
 /** GENERIC **/
 body {
@@ -78,126 +85,6 @@ a:active {
 }
 .btn .small {
     font-size: 0.75rem;
-}
-
-/** HEADER **/
-header .navbar.fixed-top {
-    background: linear-gradient(180deg, rgba(233, 234, 235, .8) 10%, rgba(233, 234, 235, 0));       /*TODO FHA : à améliorer*/
-}
-header .navbar-brand {
-    width: 8rem;
-    height: 4rem;
-    background-image: url("../../public/img/main/logo-200.png");
-    background-image: -webkit-image-set(
-        url("../../public/img/main/logo-200.avif"),
-        url("../../public/img/main/logo-200.webp"),
-        url("../../public/img/main/logo-200.png"));
-    background-image: image-set(
-        url("../../public/img/main/logo-200.avif") type("image/avif"),
-        url("../../public/img/main/logo-200.webp") type("image/webp"),
-        url("../../public/img/main/logo-200.png") type("image/png"));
-    background-size: contain;
-    background-position-x: 50%;
-    background-repeat: no-repeat;
-}
-.icon-bar {
-    display: block;
-    height: 0.125rem;
-    width: 1.6rem;
-    margin-top: 0.25rem;
-    border-radius: 1px;
-    background-color: #000;
-}
-header .navbar-collapse {
-    text-align: center;
-}
-header .navbar-collapse {
-    background-color: #fbfbfb;
-}
-header .nav-link {
-    color: #0e3d67;
-    font-size: 1.25rem;
-    font-family: 'Berlin Sans Fb Demi Bold', sans-serif;
-    font-weight: 600;
-}
-header .nav-link:hover,
-header .nav-link:active {
-    color: #00905d;
-}
-
-header .navbar.fixed-top.background {
-    background-color: #fff;
-}
-header .social-links a {
-    color: #0e3d67;
-    font-size: 1.7rem;
-    -webkit-transition: font-size 0.3s, color 0.3s; /* For Safari 3.1 to 6.0 */
-    transition: font-size 0.3s, color 0.3s;
-}
-header .social-links a:hover {
-    color: #00905d;
-    font-size: 1.9rem;
-}
-header .btn-donation {
-    z-index: 1;
-    font-size: 0.8rem;
-    padding: 4px 8px;
-    width: 8rem;
-    margin: 0.5rem auto;
-    -moz-box-shadow: 0 0 1rem 0.125rem #eee;
-    -webkit-box-shadow: 0 0 1rem 0.125rem #eee;
-    -o-box-shadow: 0 0 1rem 0.125rem #eee;
-    box-shadow: 0 0 1rem 0.125rem #eee;
-    filter:progid:DXImageTransform.Microsoft.Shadow(color=#eee, Direction=NaN, Strength=16);
-}
-
-/** FOOTER **/
-footer {
-    padding-top: 4rem;
-    background-color: #0e3d67;
-    color: #fff;
-}
-footer .brand-col {
-    height: 100%;
-    min-height: 8rem;
-    border-radius: 0.5rem;
-}
-footer .brand img {
-    width: 400px;
-}
-footer .cojob-title {
-    margin-top: 2rem;
-}
-footer a {
-    color: #fff;
-}
-footer .list-group-item {
-    background-color: transparent;
-}
-footer .social-links {
-    margin-top: 1rem;
-}
-footer .social-links .list-inline {
-    margin-top: 1rem;
-}
-footer .icon {
-    font-size: 2rem;
-    margin-left: 0.75rem;
-    margin-right: 0.75rem;
-}
-.footer-footer {
-    width: 100%;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid #fff;
-}
-.footer-footer li:not(:last-child):after {
-    content: ' - ';
-    margin-left: 0.5rem;
-}
-footer a:hover,
-footer a:active {
-    color: #ff9d00;
 }
 
 /** GENERIC BACKGROUND **/
@@ -536,34 +423,10 @@ footer a:active {
 
 /** RESPONSIVE **/
 @media (min-width: 576px){
-
-    header .navbar {
-        padding-left: 0.25rem;
-        padding-right: 0.25rem;
-    }
-
-    header .navbar-brand {
-        width: 10rem;
-    }
-
-    .navbar-expand-md .navbar-nav .nav-link {
-        font-size: 1rem;
-        padding-left: 0.25rem;
-        padding-right: 0.25rem;
-    }
-
     h1 {
         font-size: 3rem;
     }
 
-    /**FOOTER**/
-    footer .brand-col {
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-    }
-    footer .cojob-title {
-        margin-top: 0;
-    }
     .promos-div li .add-to-calendar-btn {
         float: right;
     }
@@ -669,36 +532,6 @@ footer a:active {
     }
 }
 @media (min-width: 768px){
-    /** HEADER **/
-    header .navbar {
-        height: 6rem;
-    }
-    header .navbar-brand {
-        position: absolute;
-        top: 0.625rem;
-    }
-    header .navbar-collapse .navbar-nav {
-        margin-right: 0!important;
-    }
-    header .social-links {
-        position: absolute;
-        top: 0.1rem;
-        right: 1rem;
-    }
-    /** DONATE BUTTON **/
-    header .btn-donation {
-        position: absolute;
-        top: 0.1rem;
-        right: 9rem;
-        margin-top: 0;
-        margin-bottom: 0;
-        width: auto;
-        padding: 6px 12px;
-    }
-    header .navbar-collapse {
-        background-color: transparent;
-    }
-
     .btn .icon {
         margin-right: 1rem;
         font-size: 2.5rem;
@@ -837,58 +670,7 @@ footer a:active {
             url("../../public/img/bg/contact-992.jpg") type("image/jpeg"));
     }
 }
-@media (min-width: 992px){
-    header .navbar {
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-    }
-
-    header .navbar-brand {
-        width: 12rem;
-    }
-    header .navbar-collapse {
-        margin-top: 0;
-    }
-    .navbar-expand-md .navbar-nav .nav-link {
-        font-size: 1.25rem;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-    }
-    /**FOOTER**/
-    footer .brand-col {
-        padding-left: 3rem;
-        padding-right: 3rem;
-    }
-}
 @media (min-width: 1200px){
-
-    header .navbar {
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-
-    header .navbar-brand {
-        width: 14rem;
-    }
-
-    header .navbar-collapse .navbar-nav {
-        margin-right: auto!important;
-        padding-left: 4rem;
-    }
-
-    /** DONATE BUTTON **/
-    header .btn-donation {
-        top: 3rem;
-        right: 1rem;
-        width: auto;
-    }
-
-    /**FOOTER**/
-    footer .brand-col {
-        padding-left: 5rem;
-        padding-right: 5rem;
-    }
-
     .cover1 {
         background-image: url("../../public/img/bg/cover-1400.jpg");
         background-image: -webkit-image-set(
@@ -1116,4 +898,328 @@ footer a:active {
             text-align: center;
         }
     }
+}
+
+/* ==================================================================
+   Cojob Nantes – compléments à Bootstrap 5.3.8 (header + footer)
+   À charger APRÈS bootstrap.min.css.
+
+   Couleurs : remplacer par les valeurs de votre config Tailwind.
+   Les valeurs ci-dessous sont des PLACEHOLDERS.
+   ================================================================== */
+:root {
+  --brand-whitedark: #E9E9E9;
+  --green-100: #E7FEF6;
+  --navy-900: #0E3D67;
+  --blue-100: #F2F8FD;
+  --blue-600: #1A72C1;
+  --blue-700: #145894;
+  --blue-900: #0A2D4C;
+}
+
+/* ---------- Éléments partagés ---------- */
+
+/* Boutons carrés des réseaux sociaux (38px) */
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  background-color: var(--blue-600);
+  color: #fff;
+  text-decoration: none;
+}
+.social-btn:hover,
+.social-btn:focus-visible {
+  background-color: var(--blue-700);
+  color: #fff;
+}
+.social-group {
+  gap: 0.75rem;
+}
+
+/* Bouton principal (CTA) */
+.btn-cojob {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.625rem;
+  --bs-btn-font-size: 15px;
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: 4px;
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--navy-900);
+  --bs-btn-border-color: var(--navy-900);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--blue-900);
+  --bs-btn-hover-border-color: var(--blue-900);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--blue-900);
+  --bs-btn-active-border-color: var(--blue-900);
+  --bs-btn-focus-shadow-rgb: 20, 33, 61;
+  display: inline-flex;
+  justify-content: center;
+}
+.btn-cojob.d-block {
+  display: block;
+}
+
+/* ---------- Header ---------- */
+
+/* Marges latérales : 1rem, puis 5rem dès 1200px */
+.header-gutter {
+  padding-inline: 1rem;
+}
+@media (min-width: 1200px) {
+  .header-gutter {
+    padding-inline: 5rem;
+  }
+}
+
+.site-header {
+  border-bottom: 1px solid var(--brand-whitedark);
+  font-family: Inter;
+}
+
+.header-banner {
+  background-color: var(--green-100);
+  color: var(--navy-900);
+  border: 1px solid var(--brand-whitedark);
+}
+.header-banner-inner {
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.header-nav {
+  min-height: 5rem;
+  --bs-navbar-brand-color: var(--navy-900);
+  --bs-nav-link-color: var(--navy-900);
+  --bs-nav-link-hover-color: var(--navy-900);
+  --bs-nav-link-focus-color: var(--navy-900);
+}
+.header-nav .nav-link {
+  font-size: 15px;
+  color: var(--navy-900);
+}
+.header-nav .nav-link:hover,
+.header-nav .nav-link:focus-visible {
+  text-decoration: underline;
+}
+.header-text {
+  color: var(--navy-900);
+}
+
+/* Chevron du menu déroulant (remplace le caret Bootstrap) */
+.header-nav .dropdown-toggle::after {
+  display: none;
+}
+.header-nav .dropdown-toggle svg {
+  transition: transform 0.15s;
+}
+.header-nav .dropdown-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Menu déroulant "Nous soutenir" */
+.header-dropdown {
+  --bs-dropdown-min-width: 0;
+  --bs-dropdown-spacer: 0.5rem;
+  --bs-dropdown-padding-x: 1rem;
+  --bs-dropdown-padding-y: 0.5rem;
+  --bs-dropdown-border-color: var(--brand-whitedark);
+  --bs-dropdown-border-radius: 4px;
+  --bs-dropdown-link-color: var(--blue-700);
+  --bs-dropdown-link-hover-color: var(--blue-700);
+  --bs-dropdown-link-hover-bg: transparent;
+  --bs-dropdown-link-active-color: var(--blue-700);
+  --bs-dropdown-link-active-bg: transparent;
+  width: max-content;
+}
+.header-dropdown .dropdown-item {
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+}
+.header-dropdown .dropdown-item:hover,
+.header-dropdown .dropdown-item:focus-visible {
+  text-decoration: underline;
+}
+
+/* Burger : alternance ouvrir / fermer */
+.header-toggler {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--navy-900);
+}
+.header-toggler:focus {
+  box-shadow: none;
+}
+.header-toggler .icon-close,
+.header-toggler[aria-expanded="true"] .icon-open {
+  display: none;
+}
+.header-toggler[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Sous lg : le menu devient un panneau superposé au contenu */
+@media (max-width: 991.98px) {
+  .header-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    background-color: #fff;
+    padding-bottom: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  }
+  .header-menu .nav-link {
+    padding: 0.75rem 1rem;
+    font-size: 16px;
+  }
+  .header-menu-extra {
+    padding: 0.75rem 1rem;
+  }
+
+  .header-dropdown {
+    --bs-dropdown-border-width: 0;
+    --bs-dropdown-padding-y: 0;
+    --bs-dropdown-spacer: 0.25rem;
+    width: auto;
+  }
+
+  /* Panneau ouvert : le CTA du header disparaît (celui du panneau le remplace) */
+  .header-nav:has(.header-toggler[aria-expanded="true"]) .header-cta {
+    display: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background-color: var(--navy-900);
+  padding-block: 2rem;
+  font-size: 0.75rem;
+  font-family: Inter;
+}
+@media (min-width: 576px) {
+  .site-footer {
+    padding-block: 4rem;
+  }
+}
+
+.site-footer img {
+  display: block;
+}
+
+/* Grille : 1 colonne, 2 dès sm, 3fr/2fr/2fr/2fr dès lg */
+.footer-grid {
+  display: grid;
+  max-width: 1048px;
+  margin-inline: auto;
+  padding: 0 1rem 2rem;
+}
+@media (min-width: 576px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 1.5rem 3rem;
+    border-bottom: 1px solid var(--blue-100);
+  }
+}
+@media (min-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 3fr 2fr 2fr 2fr;
+  }
+}
+@media (min-width: 1200px) {
+  .footer-grid {
+    padding-inline: 0;
+  }
+}
+
+.footer-brand {
+  margin-bottom: 2rem;
+}
+.footer-tagline {
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+@media (min-width: 576px) {
+  .footer-tagline {
+    margin-left: 0;
+    max-width: 150px;
+  }
+}
+
+.footer-col-support {
+  margin-top: 1rem;
+}
+.footer-col-contact {
+  margin-top: 2rem;
+}
+@media (min-width: 576px) {
+  .footer-col-support,
+  .footer-col-contact {
+    margin-top: 0;
+  }
+}
+
+.footer-heading {
+  margin-bottom: 1rem;
+}
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-link {
+  color: inherit;
+  text-decoration: none;
+}
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: underline;
+}
+
+/* Séparateurs (mobile uniquement) */
+.footer-hr {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--blue-100);
+  opacity: 1;
+}
+.footer-hr-brand {
+  margin-bottom: 2rem;
+}
+
+/* Ligne du bas */
+.footer-bottom {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem 0;
+}
+@media (min-width: 576px) {
+  .footer-bottom {
+    padding-top: 1.5rem;
+  }
+}
+@media (min-width: 992px) {
+  .footer-bottom {
+    padding-inline: 2.5rem;
+  }
+}
+
+.footer-legal {
+  color: inherit;
+  text-decoration: underline;
+}
+.footer-legal:hover,
+.footer-legal:focus-visible {
+  color: var(--blue-900);
 }

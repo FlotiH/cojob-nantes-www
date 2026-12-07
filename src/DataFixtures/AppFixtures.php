@@ -71,12 +71,14 @@ class AppFixtures extends Fixture
             ->setLink('https://cojobnantes.fr')
             ->setTag(TalkTag::ToRead)
             ->setDuration(5);
+        $talk->setImage('https://cojobnantes.fr/build/images/logo.d7e19af0.png');
         $manager->persist($talk);
 
         $partner = new Partner()
             ->setPriority(1)
             ->setDisplayWidth(100)
-            ->setName('name')
+            ->setName('name');
+        $partner->setImage('https://cojobnantes.fr/build/images/logo.d7e19af0.png')
         ;
         $manager->persist($partner);
 

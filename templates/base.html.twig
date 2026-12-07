@@ -88,128 +88,109 @@
             </span>
         </div>
 
-    {% if app.environment == 'prod' %}
-        <!-- Google Tag Manager (noscript) -->
-        <noscript>
-            <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDNN4PD"
-                    height="0" width="0" style="display:none;visibility:hidden"></iframe>
-        </noscript>
-        <!-- End Google Tag Manager (noscript) -->
-    {% endif %}
+        {% if app.environment == 'prod' %}
+            <!-- Google Tag Manager (noscript) -->
+            <noscript>
+                <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDNN4PD"
+                        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+            </noscript>
+            <!-- End Google Tag Manager (noscript) -->
+        {% endif %}
 
-    <div itemscope itemtype="https://schema.org/WebSite">
-        <link itemprop="url" href="{{ absolute_url(path('homepage')) }}">
-        <meta itemprop="inLanguage" content="FR">
-        <meta itemprop="image" content="{{ absolute_url(asset('images/promo.jpg')) }}">
-        <meta itemprop="headline" content="{{ block('description') }}">
-        <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
-            <meta itemprop="name" content="COJOB Nantes">
-            <span itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
-            <meta itemprop="url" content="{{ absolute_url(asset('images/logo.png')) }}">
-        </span>
+        <div itemscope itemtype="https://schema.org/WebSite">
+            <link itemprop="url" href="{{ absolute_url(path('homepage')) }}">
+            <meta itemprop="inLanguage" content="FR">
+            <meta itemprop="image" content="{{ absolute_url(asset('images/promo.jpg')) }}">
+            <meta itemprop="headline" content="{{ block('description') }}">
+            <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+                <meta itemprop="name" content="COJOB Nantes">
+                <span itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+                <meta itemprop="url" content="{{ absolute_url(asset('images/logo.png')) }}">
+            </span>
+            </div>
+            <meta itemprop="keywords"
+                content="COJOB, COJOB Nantes, association, collectif, recherche, emploi, solidaire, entraide, réseau">
+            <meta itemprop="sameAs"
+                content="[https://www.facebook.com/cojobnantes/, https://fr.linkedin.com/company/cojob-nantes]">
         </div>
-        <meta itemprop="keywords"
-              content="COJOB, COJOB Nantes, association, collectif, recherche, emploi, solidaire, entraide, réseau">
-        <meta itemprop="sameAs"
-              content="[https://www.facebook.com/cojobnantes/, https://fr.linkedin.com/company/cojob-nantes]">
-    </div>
 
-    {% block header %}{% endblock %}
+        {% block header %}{% endblock %}
 
-    <div class="container-fluid">
-        {% block content %}{% endblock %}
+        <div class="container-fluid">
+            {% block content %}{% endblock %}
 
-        <a id="back-to-top" href="#" class="back-to-top btn btn-lg btn-primary" role="button"
-           title="{{ 'back_top.title'|trans }}">
-            <i class="fa-angle-up fa-solid"></i>
-        </a>
+            <a id="back-to-top" href="#" class="back-to-top btn btn-lg btn-primary" role="button"
+            title="{{ 'back_top.title'|trans }}">
+                <i class="fa-angle-up fa-solid"></i>
+            </a>
 
-        <footer class="row text-center">
-            <div class="col-sm-4">
-                <div class="brand-col">
-                    <a href="{{ path('homepage') }}" class="brand">
-                        <picture>
-                            <source
-                                srcset="{{ asset('img/main/logo-no-bg-400.avif') }} 400w,
-                                {{ asset('img/main/logo-no-bg-200.avif') }} 200w"
-                                sizes="(max-width: 576px) 34vw, 100vw"
-                                type="image/avif"
-                            >
-                            <source
-                                srcset="{{ asset('img/main/logo-no-bg-400.webp') }} 400w,
-                                {{ asset('img/main/logo-no-bg-200.webp') }} 200w"
-                                sizes="(max-width: 576px) 34vw, 100vw"
-                                type="image/webp"
-                            >
-                            <img
-                                src="{{ asset('img/main/logo-no-bg.png') }}"
-                                srcset="{{ asset('img/main/logo-no-bg-400.png') }} 400w,
-                                {{ asset('img/main/logo-no-bg-200.png') }} 200w"
-                                sizes="(max-width: 576px) 34vw, 100vw"
-                                alt="Cojob Nantes"
-                                class="img-fluid"
-                                width="400"
-                                height="134"
-                            >
-                        </picture>
-                    </a>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="panel">
-                    <div class="cojob-title h4">Cojob Nantes</div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><a href="{{ path('homepage') }}#about">{{ 'about.h2'|trans }}</a></li>
-                        <li class="list-group-item"><a href="{{ path('contact') }}">{{ 'nav.contact'|trans }}</a>
-                        <li class="list-group-item"><a href="{{ path('promos') }}">{{ 'nav.promo'|trans }}</a></li>
-                        <li class="list-group-item"><a href="{{ path('guide') }}">{{ 'nav.guide'|trans }}</a></li>
-                        <li class="list-group-item"><a href="{{ path('support') }}">{{ 'nav.support_us'|trans }}</a></li>
-                        <li class="list-group-item"><a href="{{ path('calendar') }}">{{ 'nav.calendar'|trans }}</a></li>
-                        <li class="list-group-item"><a href="{{ path('partners') }}">{{ 'nav.partners'|trans }}</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="social-links" itemscope itemtype="https://schema.org/Organization">
-                    <meta itemprop="name" content="COJOB Nantes">
-                    <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-                        <meta itemprop="streetAddress" content="boulevard salvador Allende, Les Salorges 2">
-                        <meta itemprop="postalCode" content="44100">
-                        <meta itemprop="addressLocality" content="Nantes, France">
+            <footer class="row site-footer text-white">
+                <div class="footer-grid">
+
+                    <div class="footer-brand text-center">
+                        <a href="/" class="d-inline-block d-sm-inline">
+                            <picture>
+                                <source type="image/avif" srcset="/img/v2/logo/footer/logo-white-150.avif 1x, /img/v2/logo/footer/logo-white-150@2x.avif 2x">
+                                <source type="image/webp" srcset="/img/v2/logo/footer/logo-white-150.webp 1x, /img/v2/logo/footer/logo-white-150@2x.webp 2x">
+                                <img src="/img/v2/logo/footer/logo-white-150.png" srcset="/img/v2/logo/footer/logo-white-150.png 1x, /img/v2/logo/footer/logo-white-150@2x.png 2x" alt="Cojob Nantes" width="150" height="52" loading="lazy" decoding="async">
+                            </picture>
+                        </a>
+                        <p class="footer-tagline">La recherche d'emploi collective et solidaire.</p>
                     </div>
-                    <div class="h4">{{ 'footer.social_links'|trans }}</div>
-                    <link itemprop="url" href="{{ absolute_url(path('homepage')) }}">
-                    <ul class="list-inline">
-                        <li class="list-inline-item">
-                            <a href="https://www.facebook.com/cojobnantes/" itemprop="sameAs" target="_blank"
-                               rel="noopener noreferrer"
-                               onclick="_paq.push(['trackEvent', 'Button Click', 'Footer Socials Facebook']);">
-                                <i class="fa-brands fa-square-facebook icon"></i>
+
+                    <hr class="d-sm-none footer-hr footer-hr-brand">
+
+                    <div class="footer-col">
+                        <ul class="footer-list fw-semibold">
+                            <li><a href="/#about" class="footer-link">Qui sommes-nous</a></li>
+                            <li><a href="/promos" class="footer-link">La promo</a></li>
+                            <li><a href="/calendrier" class="footer-link">Agenda</a></li>
+                            <li><a href="/partenaires" class="footer-link">Nos partenaires</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col footer-col-support">
+                        <p class="footer-heading fw-semibold">Nous soutenir</p>
+                        <ul class="footer-list">
+                            <li><a href="/nous-soutenir#join-form" class="footer-link">Adhérer</a></li>
+                            <li><a href="/nous-soutenir#donate-form" class="footer-link">Faire un don</a></li>
+                            <li><a href="/contact" class="footer-link">Devenir bénévole</a></li>
+                        </ul>
+                    </div>
+
+                    <div itemscope itemtype="https://schema.org/Organization" class="footer-col footer-col-contact">
+                        <meta itemprop="name" content="COJOB Nantes">
+                        <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                            <meta itemprop="streetAddress" content="boulevard salvador Allende, Les Salorges 2">
+                            <meta itemprop="postalCode" content="44100">
+                            <meta itemprop="addressLocality" content="Nantes, France">
+                        </div>
+                        <p class="footer-heading fw-semibold">Restons en contact</p>
+                        <link itemprop="url" href="https://cojobnantes.fr/">
+                        <div class="d-flex gap-3">
+                            <a href="/contact" class="social-btn" onclick="_paq.push(['trackEvent', 'Button Click', 'Footer Email']);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+                                <span class="visually-hidden">Contact</span>
+                            </a>
+                            <a href="https://fr.linkedin.com/company/cojob-nantes" class="social-btn" itemprop="sameAs" target="_blank" rel="noopener noreferrer" onclick="_paq.push(['trackEvent', 'Button Click', 'Footer Socials LinkedIn']);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.24h4.5V23H.24V8.24zM8.24 8.24h4.31v2.02h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V23h-4.5v-6.99c0-1.67-.03-3.81-2.32-3.81-2.33 0-2.69 1.82-2.69 3.7V23h-4.5V8.24z"></path></svg>
+                                <span class="visually-hidden">Linkedin</span>
+                            </a>
+                            <a href="https://www.facebook.com/cojobnantes/" class="social-btn" itemprop="sameAs" target="_blank" rel="noopener noreferrer" onclick="_paq.push(['trackEvent', 'Button Click', 'Footer Socials Facebook']);">
+                                <svg width="16" height="16" viewBox="0 0 7 13" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.59733 12.6667H4.264V7.32667H6.66667L6.93067 4.67333H4.264V3.33333C4.264 3.15652 4.33424 2.98695 4.45926 2.86193C4.58429 2.7369 4.75386 2.66667 4.93067 2.66667H6.93067V0H4.93067C4.04661 0 3.19877 0.351189 2.57364 0.976311C1.94852 1.60143 1.59733 2.44928 1.59733 3.33333V4.67333H0.264L0 7.32667H1.59733V12.6667Z"></path></svg>
                                 <span class="visually-hidden">Facebook</span>
                             </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a href="https://fr.linkedin.com/company/cojob-nantes" itemprop="sameAs" target="_blank"
-                               rel="noopener noreferrer"
-                               onclick="_paq.push(['trackEvent', 'Button Click', 'Footer Socials LinkedIn']);">
-                                <i class="fa-brands fa-linkedin icon"></i>
-                                <span class="visually-hidden">LinkedIn</span>
-                            </a>
-                        </li>
-                    </ul>
+                        </div>
+                    </div>
                 </div>
-                <div class="partners">
+
+                <hr class="d-sm-none footer-hr mx-3">
+
+                <div class="align-items-center d-flex footer-bottom justify-content-center flex-column flex-sm-row gap-2 gap-sm-4">
+                    <p class="mb-0">© COJOB Nantes 2026. Tous droits réservés.</p>
+                    <a href="/mentions-legales" class="footer-legal">Mentions légales</a>
                 </div>
-            </div>
-            <div class="col-12">
-                <ul class="footer-footer list-inline">
-                    <li class="list-inline-item">© COJOB Nantes 2026. Tous droits réservés.</li>
-{# <li class="list-inline-item"><a href="{{ path('sitemap') }}">{{ 'footer.sitemap'|trans }}</a></li> #}
-                    <li class="list-inline-item"><a href="{{ path('legals') }}">{{ 'footer.legals'|trans }}</a></li>
-                </ul>
-                <div class="clearfix"></div>
-            </div>
-        </footer>
-    </div>
+            </footer>
+        </div>
     </body>
 </html>
