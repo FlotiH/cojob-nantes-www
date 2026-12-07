@@ -13,6 +13,10 @@ env:
 
 jobs:
   symfony:
+    env:
+      APP_ENV: test
+      DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.database.ports['3306'] }}/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
+
     name: Symfony 8.1 (PHP ${{ matrix.php-versions }})
     runs-on: ubuntu-latest
     services:
@@ -109,16 +113,13 @@ jobs:
 
       - name: Run functionnal and unit tests
         run: composer app:tests
-        env:
-          APP_ENV: test
-          DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.database.ports['3306'] }}/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
 
       # —— Validation W3C ————————————————————————————————————————————————————
+      - name: Debug env
+        run: bin/console debug:dotenv && bin/console about | grep -i -E "environment|debug"
+
       - name: Start PHP server
         run: php -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
-        env:
-          APP_ENV: test
-          DATABASE_URL: mysql://root:root@127.0.0.1:${{ job.services.database.ports['3306'] }}/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
 
       - name: Download pages to validate
         run: |
