@@ -111,9 +111,6 @@ jobs:
         run: composer app:tests
 
       # —— Validation W3C ————————————————————————————————————————————————————
-      - name: Debug env
-        run: bin/console debug:dotenv && bin/console about | grep -i -E "environment|debug"
-
       - name: Start PHP server
         run: |
           php -d variables_order=EGPCS -S 127.0.0.1:8000 -t public > /tmp/server.log 2>&1 &
@@ -121,12 +118,6 @@ jobs:
         env:
           APP_ENV: test
           DATABASE_URL: mysql://root:root@127.0.0.1:3306/app?serverVersion=10.11.14-MariaDB&charset=utf8mb4
-
-      - name: Check env seen by web server
-        run: |
-          echo '<?php var_dump(getenv("DATABASE_URL"), $_SERVER["DATABASE_URL"] ?? null, $_ENV["DATABASE_URL"] ?? null);' > public/envcheck.php
-          curl -s http://127.0.0.1:8000/envcheck.php
-          rm public/envcheck.php
 
       - name: Download pages to validate
         run: |
