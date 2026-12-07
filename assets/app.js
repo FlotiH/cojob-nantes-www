@@ -43,32 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    var banner = document.getElementById('info-banner');
-    var closeBtn = document.getElementById('info-banner-close');
-    if (!banner || !closeBtn) return;
-
-    var nav = document.querySelector('nav');
-
-    var key = banner.dataset.key;
-
-    banner.style.display = 'block';
-
-    function updateNav() {
-    if (!nav) return;
-        var offset = Math.max(banner.offsetHeight - window.scrollY, 0);
-        nav.style.top = offset + 'px';
-    }
-    updateNav();
-    window.addEventListener('scroll', updateNav, { passive: true });
-    window.addEventListener('resize', updateNav);
-
-    closeBtn.addEventListener('mouseenter', function () { closeBtn.style.background = 'rgba(0,0,0,.05)'; });
-    closeBtn.addEventListener('mouseleave', function () { closeBtn.style.background = 'transparent'; });
-
-    closeBtn.addEventListener('click', function () {
-        banner.remove();
-        window.removeEventListener('scroll', updateNav);
-        window.removeEventListener('resize', updateNav);
-        if (nav) nav.style.top = '';
+    document.querySelector('[data-banner-close]')?.addEventListener('click', function () {
+        document.getElementById('header-banner')?.remove();
     });
 });

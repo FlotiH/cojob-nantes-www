@@ -123,10 +123,18 @@ jobs:
       - name: Download pages to validate
         run: |
           mkdir -p html
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+          curl --fail-with-body --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
             http://127.0.0.1:8000/ -o html/home.html
-    # TODO FHA : add other pages      curl --fail --silent --show-error \
-    #        http://127.0.0.1:8000/contact -o html/contact.html
+
+      - name: Debug on failure
+        if: failure()
+        run: |
+          echo "=== Corps de la réponse ==="
+          cat html/home.html || true
+          echo "=== Log du serveur PHP ==="
+          cat /tmp/server.log || true
+          echo "=== Log Symfony ==="
+          tail -n 100 var/log/test.log || true
 
       - name: W3C HTML validation (Nu Html Checker)
         run: |
