@@ -124,28 +124,28 @@ final class PromoRepositoryTest extends KernelTestCase
         $period = $this->repository->findNextCosearchingPeriod();
 
         self::assertLessThanOrEqual($period['end'], $period['start'], 'La période retournée est inversée.');
-        $this->assertPeriod($period, 7, 20);
+        $this->assertPeriod($period, 8, 21);
     }
 
     public function testOngoingPromoPushesPeriodTwoDaysAfterItsEnd(): void
     {
         $this->createPromo('En cours', -5, 5);
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 7, 20);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 8, 21);
     }
 
     public function testPromoStartingTodayPushesPeriodTwoDaysAfterItsEnd(): void
     {
         $this->createPromo('Aujourd\'hui', 0, 3);
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 5, 18);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 6, 19);
     }
 
     public function testPromoEndingTodayPushesPeriodToInTwoDays(): void
     {
         $this->createPromo('Finit aujourd\'hui', -3, 0);
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 2, 15);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 3, 16);
     }
 
     public function testGapBetweenOngoingPromoAndNextPromo(): void
@@ -153,15 +153,15 @@ final class PromoRepositoryTest extends KernelTestCase
         $this->createPromo('En cours', -5, 5);   // curseur -> D+7
         $this->createPromo('Suivante', 20, 25);  // fin du trou -> D+18
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 7, 18);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 8, 18);
     }
 
     public function testMinimalGapBetweenTwoPromosIsOneDay(): void
     {
-        $this->createPromo('A', 0, 5);   // curseur -> D+7
-        $this->createPromo('B', 9, 12);  // fin du trou -> D+7
+        $this->createPromo('A', 0, 5);   // curseur -> D+8
+        $this->createPromo('B', 10, 13);  // fin du trou -> D+8
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 7, 7);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 8, 8);
     }
 
     public function testGapShorterThanBufferIsSkipped(): void
@@ -169,7 +169,7 @@ final class PromoRepositoryTest extends KernelTestCase
         $this->createPromo('A', 0, 5);   // curseur -> D+7
         $this->createPromo('B', 7, 10);  // commence au curseur : pas de trou
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 12, 25);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 13, 26);
     }
 
     public function testGapOneDayShorterThanMinimumIsSkipped(): void
@@ -180,7 +180,7 @@ final class PromoRepositoryTest extends KernelTestCase
         $period = $this->repository->findNextCosearchingPeriod();
 
         self::assertLessThanOrEqual($period['end'], $period['start'], 'La période retournée est inversée.');
-        $this->assertPeriod($period, 12, 25);
+        $this->assertPeriod($period, 13, 26);
     }
 
     public function testAdjacentPromosCreateNoGap(): void
@@ -188,7 +188,7 @@ final class PromoRepositoryTest extends KernelTestCase
         $this->createPromo('A', 0, 5);
         $this->createPromo('B', 6, 10);
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 12, 25);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 13, 26);
     }
 
     public function testOverlappingPromosCreateNoGap(): void
@@ -196,7 +196,7 @@ final class PromoRepositoryTest extends KernelTestCase
         $this->createPromo('A', 0, 10);
         $this->createPromo('B', 5, 20);
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 22, 35);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 23, 36);
     }
 
     public function testPromoContainedInAnotherDoesNotShortenCoverage(): void
@@ -204,7 +204,7 @@ final class PromoRepositoryTest extends KernelTestCase
         $this->createPromo('A', 0, 20);
         $this->createPromo('B', 5, 8);
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 22, 35);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 23, 36);
     }
 
     public function testFirstGapIsReturnedWhenSeveralGapsExist(): void
@@ -213,7 +213,7 @@ final class PromoRepositoryTest extends KernelTestCase
         $this->createPromo('B', 15, 18);
         $this->createPromo('C', 30, 35);
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 5, 13);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 6, 13);
     }
 
     public function testAfterLastPromoReturnsTwoWeeksFromBufferedEnd(): void
@@ -221,7 +221,7 @@ final class PromoRepositoryTest extends KernelTestCase
         $this->createPromo('A', 0, 3);   // curseur -> D+5
         $this->createPromo('B', 4, 10);  // curseur -> D+12
 
-        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 12, 25);
+        $this->assertPeriod($this->repository->findNextCosearchingPeriod(), 13, 26);
     }
 
     public function testResultFollowsTheClock(): void
@@ -257,7 +257,7 @@ final class PromoRepositoryTest extends KernelTestCase
 
         self::assertSame($early['start']->format('Y-m-d'), $late['start']->format('Y-m-d'));
         self::assertSame($early['end']->format('Y-m-d'), $late['end']->format('Y-m-d'));
-        $this->assertPeriod($late, 4, 17);
+        $this->assertPeriod($late, 5, 18);
     }
 
     // ---------------------------------------------------------------
