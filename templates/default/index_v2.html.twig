@@ -35,15 +35,7 @@
           {# slide 2 #}
           <twig:Carousel:HeaderSlide loop="1" imgName="header-cosearching" imgAlt="Le cosearching à Cojob Nantes">
             <twig:Tag class="mb-2 sm:mb-4">
-              {% if nextPromos[0] is defined %}
-                {% if nextPromos[1] is defined %}
-                  {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(nextPromos[1].start|date_modify('-2 days'), false) }}
-                {% else %}
-                  {{ 'v2.home.next_cosearching_from'|trans }} {{ nextPromos[0].start|date_modify('+2 weeks')|dateIntervalv2(nextPromos[0].start|date_modify('+4 weeks'), false) }}
-                {% endif %}
-              {% else %}
-                {{ 'v2.home.next_cosearching_from'|trans }} {{ date('now')|dateIntervalv2(date('+2 weeks'), false) }}
-              {% endif %}
+              {{ 'v2.home.next_cosearching_from'|trans }} {{ cosearchingPeriod['start']|dateIntervalv2(cosearchingPeriod['end'], false) }}
             </twig:Tag>
             <div class="font-extrabold font-heading leading-10 text-[32px] sm:text-[38px]">{{ 'v2.home.hero.slide2.title'|trans|raw }}</div>
             <p class="mt-2 text-[15px] sm:mt-4">{{ 'v2.home.hero.slide2.subtitle'|trans }}</p>
@@ -203,6 +195,7 @@
                 width="544"
                 height="350"
                 alt="Cojob Nantes fête des 10 ans de l'association"
+                class="rounded-[4px]"
                 loading="lazy"
                 decoding="async">
             </picture>

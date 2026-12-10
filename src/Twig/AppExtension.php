@@ -29,7 +29,7 @@ class AppExtension extends AbstractExtension
         return $from->format('j').' '.$formatter->format($from).' au '.$to->format('j').' '.$formatter->format($to);
     }
 
-    public function dateIntervalv2(\DateTime $from, \DateTime $to, bool $withYear = true): string
+    public function dateIntervalv2(\DateTimeImmutable $from, \DateTimeImmutable $to, bool $withYear = true): string
     {
         $formatter = new \IntlDateFormatter('fr_FR', \IntlDateFormatter::SHORT, \IntlDateFormatter::SHORT);
         $formatter->setPattern('LLLL');
