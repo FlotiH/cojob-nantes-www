@@ -278,10 +278,10 @@ final class PromoRepositoryTest extends KernelTestCase
     {
         $promo = new Promo()
             ->setName($name)
-            ->setStart(\DateTime::createFromImmutable($this->day($startOffset)))
-            ->setEnd(\DateTime::createFromImmutable($this->day($endOffset)))
-            ->setRegisteringStart(\DateTime::createFromImmutable($this->day($startOffset)))
-            ->setRegisteringEnd(\DateTime::createFromImmutable($this->day($endOffset)));
+            ->setStart($this->day($startOffset))
+            ->setEnd($this->day($endOffset))
+            ->setRegisteringStart($this->day($startOffset))
+            ->setRegisteringEnd($this->day($endOffset));
 
         $this->em->persist($promo);
         $this->em->flush();

@@ -17,7 +17,7 @@ class AppExtension extends AbstractExtension
         ];
     }
 
-    public function dateInterval(\DateTime $from, \DateTime $to): string
+    public function dateInterval(\DateTimeImmutable $from, \DateTimeImmutable $to): string
     {
         $formatter = new \IntlDateFormatter('fr_FR', \IntlDateFormatter::SHORT, \IntlDateFormatter::SHORT);
         $formatter->setPattern('LLLL');

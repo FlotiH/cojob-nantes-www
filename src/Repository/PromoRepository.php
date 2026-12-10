@@ -47,7 +47,7 @@ class PromoRepository extends ServiceEntityRepository
             ->where('p.helloAssoFormLink IS NOT NULL')
             ->andWhere('p.registeringStart <= :date')
             ->andWhere('p.registeringEnd >= :date')
-            ->setParameter('date', \DateTime::createFromInterface($this->clock->now()))
+            ->setParameter('date', new \DateTimeImmutable(), Types::DATE_IMMUTABLE)
             ->orderBy('p.start', 'ASC')
             ->getQuery()
             ->getResult();
@@ -61,7 +61,7 @@ class PromoRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('p')
             ->where('p.start >= :date')
             ->andWhere('p.registeringStart >= :date')
-            ->setParameter('date', \DateTime::createFromInterface($this->clock->now()))
+            ->setParameter('date', new \DateTimeImmutable(), Types::DATE_IMMUTABLE)
             ->orderBy('p.start', 'ASC')
             ->getQuery()
             ->getResult();
@@ -100,8 +100,8 @@ class PromoRepository extends ServiceEntityRepository
             ->getResult();
 
         foreach ($promos as $promo) {
-            $promoStart = \DateTimeImmutable::createFromInterface($promo->getStart())->setTime(0, 0);
-            $promoEnd = \DateTimeImmutable::createFromInterface($promo->getEnd())->setTime(0, 0);
+            $promoStart = $promo->getStart()->setTime(0, 0);
+            $promoEnd = $promo->getEnd()->setTime(0, 0);
 
             if ($promoStart->modify('-2 days') >= $cursor) {
                 return [
