@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\PromoRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Blameable\Traits\BlameableEntity;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -31,25 +32,25 @@ class Promo
     #[Assert\NotBlank]
     private string $name;
 
-    #[ORM\Column(type: 'date', nullable: false)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotBlank]
-    private \DateTime $start;
+    private \DateTimeImmutable $start;
 
-    #[ORM\Column(type: 'date', nullable: false)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotBlank]
-    private \DateTime $end;
+    private \DateTimeImmutable $end;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $helloAssoFormLink;
 
-    #[ORM\Column(type: 'date', nullable: false)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotBlank]
-    private \DateTime $registeringStart;
+    private \DateTimeImmutable $registeringStart;
 
-    #[ORM\Column(type: 'date', nullable: false)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotBlank]
-    private \DateTime $registeringEnd;
+    private \DateTimeImmutable $registeringEnd;
 
     public function __toString()
     {
@@ -73,24 +74,24 @@ class Promo
         return $this;
     }
 
-    public function getStart(): \DateTime
+    public function getStart(): \DateTimeImmutable
     {
         return $this->start;
     }
 
-    public function setStart(\DateTime $start): self
+    public function setStart(\DateTimeImmutable $start): self
     {
         $this->start = $start;
 
         return $this;
     }
 
-    public function getEnd(): \DateTime
+    public function getEnd(): \DateTimeImmutable
     {
         return $this->end;
     }
 
-    public function setEnd(\DateTime $end): self
+    public function setEnd(\DateTimeImmutable $end): self
     {
         $this->end = $end;
 
@@ -116,24 +117,24 @@ class Promo
         return $this->helloAssoFormLink ? $this->getRegisteringStart() <= $now && $this->getRegisteringEnd() >= $now : false;
     }
 
-    public function getRegisteringStart(): \DateTime
+    public function getRegisteringStart(): \DateTimeImmutable
     {
         return $this->registeringStart;
     }
 
-    public function setRegisteringStart(\DateTime $registeringStart): self
+    public function setRegisteringStart(\DateTimeImmutable $registeringStart): self
     {
         $this->registeringStart = $registeringStart;
 
         return $this;
     }
 
-    public function getRegisteringEnd(): \DateTime
+    public function getRegisteringEnd(): \DateTimeImmutable
     {
         return $this->registeringEnd;
     }
 
-    public function setRegisteringEnd(\DateTime $registeringEnd): self
+    public function setRegisteringEnd(\DateTimeImmutable $registeringEnd): self
     {
         $this->registeringEnd = $registeringEnd;
 

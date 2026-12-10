@@ -202,7 +202,7 @@ class DefaultController extends AbstractController
         ]);
     }
 
-    private function getResponseIcal(Request $request, \DateTime $start, \DateTime $end, string $summary): Response
+    private function getResponseIcal(Request $request, \DateTimeImmutable $start, \DateTimeImmutable $end, string $summary): Response
     {
         $vEvent = new \Eluceo\iCal\Domain\Entity\Event();
 

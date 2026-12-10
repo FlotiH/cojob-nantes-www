@@ -49,10 +49,10 @@ class AppFixtures extends Fixture
 
         $promo = new Promo()
             ->setName('name')
-            ->setStart(new \DateTime())
-            ->setEnd(new \DateTime('+ 10 days'))
-            ->setRegisteringStart(new \DateTime())
-            ->setRegisteringEnd(new \DateTime());
+            ->setStart(new \DateTimeImmutable())
+            ->setEnd(new \DateTimeImmutable('+ 10 days'))
+            ->setRegisteringStart(new \DateTimeImmutable())
+            ->setRegisteringEnd(new \DateTimeImmutable());
         $manager->persist($promo);
 
         $testimony = new Testimony()
