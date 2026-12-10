@@ -63,8 +63,8 @@ class DefaultController extends AbstractController
 
         usort(
             $articles,
-            static fn (ArticleItem $x, ArticleItem $y) => [$y->forceFirst, $x->start]
-                <=> [$x->forceFirst, $y->start],
+            static fn (ArticleItem $x, ArticleItem $y) => [$y->forceFirst, $x->tag?->displayingPriority() ?? \PHP_INT_MAX, $x->start]
+                <=> [$x->forceFirst, $y->tag?->displayingPriority() ?? \PHP_INT_MAX, $y->start],
         );
 
         return $this->render('default/index_v2.html.twig', [
@@ -74,6 +74,7 @@ class DefaultController extends AbstractController
             'talks' => $talkRepo->findBy([], ['createdAt' => 'DESC'], 6),
             'partners' => $partnerRepo->findBy([], ['priority' => 'ASC']),
             'nextAperotaf' => $articleRepo->findNextAperotaf(),
+            'cosearchingPeriod' => $promoRepo->findNextCosearchingPeriod(),
         ]);
     }
 
