@@ -110,7 +110,7 @@ class PromoRepository extends ServiceEntityRepository
                 ];
             }
 
-            $dayAfter = $promoEnd->modify('+2 days');
+            $dayAfter = $promoEnd->modify('+3 days');
             if ($dayAfter > $cursor) {
                 $cursor = $dayAfter;
             }
