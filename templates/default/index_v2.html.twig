@@ -298,7 +298,7 @@
                       {{ article.location }}
                     </p>
                   {% endif %}
-                  <twig:Button color="outlined" href="{{ article.source.isPromo ? path(article.source.route) ~ '#promoAnchor' : article.buttonLink }}">{{ article.buttonLabel }}</twig:Button>
+                  <twig:Button color="outlined" href="{{ article.source.isPromo ? (article.forceFirst ? path(article.source.route) ~ '#promoAnchor' : path(article.source.route)) : article.buttonLink }}">{{ article.buttonLabel }}</twig:Button>
                 </div>
               </article>
             </div>
